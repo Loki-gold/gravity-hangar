@@ -1,0 +1,25 @@
+// SCSS-переменные проекта.
+// Используются в компонентных стилях вместе с CSS-переменными Tailwind (@theme).
+
+$color-ink: #05070f;
+$color-ink-2: #080d1a;
+$color-panel: #0c1324;
+$color-line: #1d2a45;
+$color-ember: #ff8a3c;
+$color-ember-light: #ffb27a;
+$color-ion: #5ee7ff;
+$color-ion-light: #9ceeff;
+$color-plasma: #b69cff;
+$color-acid: #7cf7b1;
+$color-mute: #8ea0bf;
+
+$radius-sm: 0.65rem;
+$radius-md: 1rem;
+$radius-lg: 1.4rem;
+$radius-pill: 999px;
+
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+
+$transition-fast: 0.2s ease;
+$transition-base: 0.28s ease;

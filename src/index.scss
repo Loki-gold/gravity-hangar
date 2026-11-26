@@ -1,0 +1,167 @@
+@use './styles/variables' as *;
+
+/* Глобальные стили проекта: фон, скроллбар, вспомогательные классы. */
+
+::selection {
+  background: rgba($color-ember, 0.35);
+  color: #fff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #24324f #070b14;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #070b14;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #24324f;
+  border-radius: 999px;
+  border: 2px solid #070b14;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, $color-ember 0%, $color-ember-light 35%, $color-ion 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(94, 231, 255, 0.55);
+  color: transparent;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba($color-ion, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba($color-ion, 0.05) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+.glass {
+  background: rgba(8, 13, 26, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glow-ember {
+  box-shadow: 0 0 0 1px rgba(255, 138, 60, 0.3), 0 18px 60px -20px rgba(255, 138, 60, 0.65);
+}
+
+.glow-ion {
+  box-shadow: 0 0 0 1px rgba(94, 231, 255, 0.25), 0 18px 60px -22px rgba(94, 231, 255, 0.55);
+}
+
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Формы: общие поля для поиска, фильтров и обратной связи --- */
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.catalog-panel .field {
+  margin-top: 0.95rem;
+}
+
+.field-label {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8ea0bf;
+}
+
+.field-input,
+.field-select,
+.field-textarea {
+  width: 100%;
+  border-radius: 0.8rem;
+  border: 1px solid $color-line;
+  background: rgba($color-ink, 0.72);
+  padding: 0.7rem 0.85rem;
+  font-size: 0.875rem;
+  color: #e7eeff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.field-input::placeholder,
+.field-textarea::placeholder {
+  color: #5f7193;
+}
+
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  outline: none;
+  border-color: rgba($color-ion, 0.75);
+  background: rgba($color-ink, 0.92);
+  box-shadow: 0 0 0 3px rgba($color-ion, 0.12);
+}
+
+.field-input--search {
+  padding-left: 2.7rem;
+}
+
+.field-select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.4rem;
+}
+
+.field-chevron {
+  position: absolute;
+  right: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $color-mute;
+  pointer-events: none;
+}
+
+.field-textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.page-head {
+  background:
+    radial-gradient(circle at 88% 22%, rgba(255, 138, 60, 0.14), transparent 38%),
+    radial-gradient(circle at 8% 90%, rgba(94, 231, 255, 0.1), transparent 40%),
+    #05070f;
+}
