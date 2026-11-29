@@ -1,0 +1,210 @@
+@use '../../styles/variables' as *;
+
+.carousel {
+  container-type: inline-size;
+  min-height: 30rem;
+  background:
+    radial-gradient(circle at 72% 42%, rgba($color-ember, 0.16), transparent 34%),
+    radial-gradient(circle at 30% 75%, rgba($color-ion, 0.12), transparent 44%),
+    $color-ink-2;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba($color-ion, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($color-ion, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at 50% 50%, #000 20%, transparent 78%);
+    pointer-events: none;
+  }
+
+  &__slide {
+    min-height: 30rem;
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1rem 8.5rem;
+
+    img {
+      max-height: 100%;
+    }
+
+    @media (min-width: 768px) {
+      left: 38%;
+      padding: 1.5rem 2rem 3rem;
+    }
+  }
+
+  &__caption {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    min-height: 30rem;
+    padding: 1.4rem;
+    padding-top: 12rem;
+    background: linear-gradient(to top, rgba(5, 7, 15, 0.96) 12%, rgba(5, 7, 15, 0.55) 46%, transparent 72%);
+
+    @media (min-width: 768px) {
+      width: 56%;
+      padding: 2.5rem;
+      background: linear-gradient(to right, rgba(5, 7, 15, 0.92) 30%, transparent 100%);
+    }
+  }
+
+  &__topbar {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+
+    @media (min-width: 768px) {
+      top: 1.4rem;
+      left: 1.6rem;
+      right: 1.6rem;
+    }
+  }
+
+  &__counter {
+    border-radius: 999px;
+    border: 1px solid rgba($color-ion, 0.22);
+    background: rgba($color-ink, 0.7);
+    padding: 0.35rem 0.65rem;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: $color-ion-light;
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba($color-ink, 0.7);
+    padding: 0.35rem 0.65rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $color-mute;
+  }
+
+  &__status.is-live {
+    color: $color-acid;
+  }
+
+  &__dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+  }
+
+  &__controls {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    @media (min-width: 768px) {
+      right: 1.6rem;
+      bottom: 1.6rem;
+    }
+  }
+
+  &__arrow,
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    height: 2.4rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba($color-ion, 0.22);
+    background: rgba($color-ink, 0.72);
+    color: #d7e4ff;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    backdrop-filter: blur(8px);
+  }
+
+  &__arrow {
+    width: 2.4rem;
+  }
+
+  &__toggle {
+    padding: 0 0.7rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__arrow:hover,
+  &__toggle:hover {
+    border-color: rgba($color-ember, 0.65);
+    background: rgba($color-ember, 0.12);
+    color: $color-ember-light;
+  }
+
+  &__dots {
+    position: absolute;
+    left: 1.4rem;
+    bottom: 1.35rem;
+    z-index: 4;
+    display: flex;
+    gap: 0.35rem;
+
+    @media (min-width: 768px) {
+      left: 2.5rem;
+      bottom: 2rem;
+    }
+  }
+
+  &__dot-button {
+    width: 1.4rem;
+    height: 0.22rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(142, 160, 191, 0.35);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+
+  &__dot-button.is-active {
+    width: 2.4rem;
+    background: linear-gradient(90deg, $color-ember, $color-ion);
+  }
+
+  @media (min-width: 768px) {
+    min-height: 34rem;
+  }
+
+  &__slide {
+    @media (min-width: 768px) {
+      min-height: 34rem;
+    }
+  }
+
+  &__caption {
+    @media (min-width: 768px) {
+      min-height: 34rem;
+    }
+  }
+}
