@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
+import BubbleToggle from '../BubbleToggle/BubbleToggle.jsx'
 import Button from '../Button/Button.jsx'
 import Icon from '../Icon/Icon.jsx'
 import Logo from '../Logo/Logo.jsx'
@@ -29,6 +30,8 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto hidden items-center gap-2 lg:flex">
+          <BubbleToggle className="bubble-toggle--compact" />
+
           <Tooltip label="Создать аккаунт в ангаре" side="bottom">
             <Button to="/contacts" variant="ghost" size="sm" aria-label="Регистрация">
               <Icon name="user-plus" size={16} />
@@ -49,9 +52,11 @@ export default function Header() {
           </Button>
         </div>
 
+        <BubbleToggle className="bubble-toggle--compact ml-auto lg:hidden" />
+
         <button
           type="button"
-          className={`burger ml-auto inline-flex lg:hidden ${open ? 'is-open' : ''}`.trim()}
+          className={`burger inline-flex lg:hidden ${open ? 'is-open' : ''}`.trim()}
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="mobile-menu"

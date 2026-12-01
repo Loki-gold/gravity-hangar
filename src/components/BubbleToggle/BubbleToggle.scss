@@ -1,0 +1,94 @@
+@use '../../styles/variables' as *;
+
+.bubble-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.35rem;
+  padding: 0 0.7rem;
+  border: 1px solid rgba($color-ion, 0.22);
+  border-radius: $radius-pill;
+  background: rgba($color-ion, 0.06);
+  color: $color-ion-light;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    border-color: rgba($color-ember, 0.55);
+    background: rgba($color-ember, 0.12);
+    color: $color-ember-light;
+  }
+
+  &__icon {
+    display: inline-flex;
+  }
+
+  &__label {
+    display: none;
+    line-height: 1;
+  }
+
+  &__dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: $color-ion;
+    box-shadow: 0 0 8px $color-ion;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  &[data-mode='back'] {
+    border-color: rgba($color-plasma, 0.28);
+    background: rgba($color-plasma, 0.08);
+    color: #d6c9ff;
+
+    &:hover {
+      border-color: rgba($color-plasma, 0.55);
+      background: rgba($color-plasma, 0.14);
+      color: #ece6ff;
+    }
+
+    .bubble-toggle__dot {
+      background: $color-plasma;
+      box-shadow: 0 0 8px $color-plasma;
+    }
+  }
+
+  &[data-mode='off'] {
+    border-color: rgba($color-mute, 0.24);
+    background: rgba($color-mute, 0.06);
+    color: $color-mute;
+
+    &:hover {
+      border-color: rgba($color-mute, 0.45);
+      background: rgba($color-mute, 0.12);
+      color: #b9c7de;
+    }
+
+    .bubble-toggle__dot {
+      background: #5f7193;
+      box-shadow: none;
+    }
+  }
+
+  &--compact {
+    padding: 0 0.55rem;
+  }
+
+  @media (min-width: 1280px) {
+    &__label {
+      display: inline;
+    }
+
+    &--compact &__label {
+      display: none;
+    }
+  }
+}

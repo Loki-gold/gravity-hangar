@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import App from '../../App.jsx'
+import Bubbles from '../Bubbles/Bubbles.jsx'
 import Footer from '../Footer/Footer.jsx'
 import Header from '../Header/Header.jsx'
 import Main from '../Main/Main.jsx'
@@ -27,6 +28,7 @@ export default function RootLayout() {
   return (
     <App>
       <Header />
+      <Bubbles />
       <Main>
         <Outlet />
       </Main>

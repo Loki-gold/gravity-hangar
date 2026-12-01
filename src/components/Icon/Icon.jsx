@@ -128,6 +128,13 @@ const ICONS = {
       <path d="M14 6h5v5" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
+  bubbles: (
+    <>
+      <circle cx="9" cy="10" r="5.2" />
+      <circle cx="16.6" cy="15.4" r="3.4" />
+      <path d="M6.6 8.3c.3-.6.8-1 1.4-1.2" strokeLinecap="round" />
+    </>
+  ),
 }
 
 /**
