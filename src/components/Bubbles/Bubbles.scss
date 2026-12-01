@@ -1,0 +1,278 @@
+@use '../../styles/variables' as *;
+
+// Слой сфер с танками. Живёт поверх контента (surface), фоном (back) или скрыт (off).
+$bubble-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+.bubble-field {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+// Контент должен оставаться выше слоя в режиме «Фон».
+.app-shell > .main,
+.app-shell > .footer {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-bubbles='surface'] .bubble-field {
+  z-index: 40;
+  opacity: 1;
+}
+
+html[data-bubbles='back'] .bubble-field {
+  z-index: 0;
+  opacity: 0.55;
+}
+
+html[data-bubbles='off'] .bubble-field {
+  display: none;
+}
+
+html[data-bubbles='surface'] .tank-bubble,
+html[data-bubbles='back'] .tank-bubble {
+  pointer-events: auto;
+}
+
+.tank-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &.is-hovered {
+    z-index: 60 !important;
+
+    .tank-bubble__inner {
+      transform: scale(1.08);
+      border-color: color-mix(in srgb, var(--bubble-color) 72%, #fff);
+      box-shadow:
+        inset 0 0 34px color-mix(in srgb, var(--bubble-color) 24%, transparent),
+        inset 0 -16px 30px rgba(0, 0, 0, 0.55),
+        0 0 38px color-mix(in srgb, var(--bubble-color) 46%, transparent),
+        0 26px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    .tank-bubble__ring {
+      opacity: 0.9;
+    }
+
+    .tank-bubble__img {
+      transform: scale(1.05) translateY(-3px);
+    }
+
+    .tank-bubble__caption {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  &.is-dragging {
+    cursor: grabbing;
+
+    .tank-bubble__inner {
+      transform: scale(1.04);
+    }
+  }
+
+  &.is-launching .tank-bubble__inner {
+    transform: scale(1.2);
+    border-color: #fff;
+    box-shadow:
+      inset 0 0 34px color-mix(in srgb, var(--bubble-color) 34%, transparent),
+      0 0 44px color-mix(in srgb, var(--bubble-color) 62%, transparent),
+      0 26px 64px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.tank-bubble__inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.5) 0 2%, transparent 14%),
+    radial-gradient(circle at 68% 80%, color-mix(in srgb, var(--bubble-color) 20%, transparent), transparent 58%),
+    radial-gradient(circle at 50% 45%, rgba(14, 22, 40, 0.32), rgba(5, 7, 15, 0.58) 76%);
+  border: 1px solid color-mix(in srgb, var(--bubble-color) 44%, rgba(255, 255, 255, 0.08));
+  box-shadow:
+    inset 0 0 22px color-mix(in srgb, var(--bubble-color) 14%, transparent),
+    inset 0 -12px 24px rgba(0, 0, 0, 0.35),
+    0 0 18px color-mix(in srgb, var(--bubble-color) 18%, transparent),
+    0 14px 34px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px) saturate(1.15);
+  -webkit-backdrop-filter: blur(3px) saturate(1.15);
+  place-items: center;
+  transition:
+    transform 0.35s $bubble-spring,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tank-bubble__halo {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--bubble-color) 22%, transparent), transparent 68%);
+  opacity: 0.6;
+  pointer-events: none;
+  animation: bubble-halo 5.5s ease-in-out infinite alternate;
+}
+
+.tank-bubble__ring {
+  position: absolute;
+  inset: -8%;
+  border: 1px dashed color-mix(in srgb, var(--bubble-color) 52%, transparent);
+  border-radius: 50%;
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  animation: bubble-spin 30s linear infinite;
+}
+
+.tank-bubble__img {
+  position: relative;
+  z-index: 2;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.65));
+  transition: transform 0.4s $bubble-spring;
+  animation: bubble-bob 6s ease-in-out infinite alternate;
+}
+
+.tank-bubble__level {
+  position: absolute;
+  top: 9%;
+  left: 11%;
+  z-index: 3;
+  display: grid;
+  width: 1.45rem;
+  height: 1.45rem;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(135deg, #ffd166, #ff9f1c);
+  box-shadow: 0 0 14px rgba(255, 159, 28, 0.55);
+  color: #120a02;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.tank-bubble__class {
+  position: absolute;
+  right: 10%;
+  bottom: 16%;
+  z-index: 3;
+  padding: 0.12rem 0.38rem;
+  border: 1px solid color-mix(in srgb, var(--bubble-color) 45%, transparent);
+  border-radius: 3px;
+  background: rgba(3, 7, 12, 0.55);
+  color: var(--bubble-color);
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.tank-bubble__caption {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  z-index: 4;
+  display: grid;
+  gap: 0.05rem;
+  min-width: max-content;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba($color-ion, 0.25);
+  border-radius: 0.65rem;
+  background: rgba(5, 7, 15, 0.92);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  pointer-events: none;
+
+  strong {
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  small {
+    color: $color-mute;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+}
+
+@keyframes bubble-halo {
+  from {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes bubble-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bubble-bob {
+  from {
+    transform: translateY(-2px) rotate(-0.6deg);
+  }
+  to {
+    transform: translateY(2px) rotate(0.6deg);
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .tank-bubble__caption {
+    display: none;
+  }
+
+  .tank-bubble__ring {
+    animation-duration: 40s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tank-bubble__img,
+  .tank-bubble__halo,
+  .tank-bubble__ring {
+    animation: none;
+  }
+}
