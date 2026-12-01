@@ -47,6 +47,8 @@ npm run preview  # предпросмотр сборки
 src/
 ├── components/
 │   ├── Avatar/            Avatar.jsx + .scss
+│   ├── BubbleToggle/      переключатель слоя пузырей (Поверх/Фон/Выкл)
+│   ├── Bubbles/           плавающие сферы танков, физика и режимы слоя
 │   ├── Button/            children, onClick, variant, size, to/href
 │   ├── Card/              image, title, text, stats, badges, footer
 │   ├── Carousel/          ручной + автопроигрывание, точки, пауза
@@ -103,6 +105,8 @@ src/
 - `Section` — `index`, `title`, `description`, `action`, `compact`.
 - `Card` — `image`, `alt`, `title`, `text`, `eyebrow`, `badges`, `stats`, `footer`, `to`.
 - `Carousel` — `items` (танки), `interval`; кнопки назад/вперёд, точки, пауза/авто.
+- `Bubbles` — слой сфер с танками: дрейф, отталкивание от курсора, перетаскивание и клик по танку.
+- `BubbleToggle` — циклически меняет режим пузырей: `Поверх` → `Фон` → `Выкл`; выбор хранится в `localStorage`.
 - `Tooltip` — `label`, `side` (`bottom/top/right`).
 
 ## Данные
