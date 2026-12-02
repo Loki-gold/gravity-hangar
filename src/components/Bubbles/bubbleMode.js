@@ -23,7 +23,8 @@ function readInitialMode() {
     // localStorage может быть недоступен в приватном режиме — не критично.
   }
 
-  return DEFAULT_MODE
+  // На узких экранах пузыри по умолчанию не мешают читать контент.
+  return window.matchMedia('(max-width: 767px)').matches ? 'back' : DEFAULT_MODE
 }
 
 let mode = readInitialMode()
