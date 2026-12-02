@@ -14,14 +14,14 @@ function pickBubbles() {
 }
 
 function bubbleLimit(width) {
-  if (width < 640) return 7
-  if (width < 1024) return 11
-  return POOL_SIZE
+  if (width < 640) return 6
+  if (width < 1024) return 9
+  return 12
 }
 
 function bubbleSize(index, width) {
-  const base = width < 640 ? 58 : width < 1024 ? 74 : 92
-  const spread = width < 640 ? 28 : width < 1024 ? 36 : 46
+  const base = width < 640 ? 44 : width < 1024 ? 54 : 62
+  const spread = width < 640 ? 18 : width < 1024 ? 28 : 38
   return Math.round(base + (((index * 37) % 100) / 100) * spread)
 }
 
@@ -35,6 +35,26 @@ function clamp(value, min, max) {
 
 function paint(bubble) {
   bubble.el.style.transform = `translate3d(${bubble.x - bubble.r}px, ${bubble.y - bubble.r}px, 0)`
+}
+
+// На старте держим сферы ближе к краям, чтобы не закрывать заголовки в центре.
+function spawnSpot(r, width, height) {
+  const edge = width * 0.26
+  const padding = 10
+
+  if (edge > r * 2 + padding * 2 && Math.random() < 0.72) {
+    const left = Math.random() < 0.5
+    const x = left
+      ? rand(r + padding, Math.max(r + padding + 1, edge - r))
+      : rand(Math.min(width - edge + r, width - r - padding - 1), width - r - padding)
+
+    return { x, y: rand(r + padding, Math.max(r + padding + 1, height - r - padding)) }
+  }
+
+  return {
+    x: rand(r + padding, Math.max(r + padding + 1, width - r - padding)),
+    y: rand(r + padding, Math.max(r + padding + 1, height - r - padding)),
+  }
 }
 
 /**
@@ -104,13 +124,14 @@ export default function Bubbles() {
       if (!el) return null
 
       const r = (Number.parseFloat(el.style.getPropertyValue('--size')) || 90) / 2
+      const spot = spawnSpot(r, width, height)
       const bubble = {
         index,
         tank,
         el,
         r,
-        x: rand(r + 12, Math.max(r + 13, width - r - 12)),
-        y: rand(r + 12, Math.max(r + 13, height - r - 12)),
+        x: spot.x,
+        y: spot.y,
         vx: rand(-18, 18),
         vy: rand(-18, 18),
         phase: rand(0, Math.PI * 2),
