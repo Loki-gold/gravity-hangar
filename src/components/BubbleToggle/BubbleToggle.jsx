@@ -12,7 +12,7 @@ export default function BubbleToggle({ className = '' }) {
   return (
     <button
       type="button"
-      className={`bubble-toggle ${className}`.trim()}
+      className={`bubble-toggle inline-flex ${className}`.trim()}
       data-mode={mode}
       onClick={cycleBubbleMode}
       aria-label={`Пузыри: ${label}. Переключить режим`}
