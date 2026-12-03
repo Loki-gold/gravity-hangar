@@ -8,13 +8,14 @@ import Text from '../../components/Text/Text.jsx'
 import Title from '../../components/Title/Title.jsx'
 import Tooltip from '../../components/Tooltip/Tooltip.jsx'
 import './About.scss'
+import { asset } from '../../utils/asset.js'
 
 const GUIDES = [
   {
     key: 'heavy',
     title: 'Тяжёлые танки: как держать фланг',
     text: 'Углы, ромбование и работа с бронёй. Разбираем, когда продавливать направление, а когда отступать.',
-    image: '/assets/tanks/is-4.webp',
+    image: asset('/assets/tanks/is-4.webp'),
     badge: 'ТТ',
     time: '8 мин',
   },
@@ -22,7 +23,7 @@ const GUIDES = [
     key: 'medium',
     title: 'Средние танки: карта и темп',
     text: 'Фланговые удары, контроль высот и своевременный размен. Учимся играть от мобильности, а не от брони.',
-    image: '/assets/tanks/leopard-1.webp',
+    image: asset('/assets/tanks/leopard-1.webp'),
     badge: 'СТ',
     time: '11 мин',
   },
@@ -30,7 +31,7 @@ const GUIDES = [
     key: 'td',
     title: 'ПТ-САУ: позиция и первый выстрел',
     text: 'Как выбрать точку, не выдать себя и реализовать альфу. Спойлер: стоять весь бой в кустах — плохая идея.',
-    image: '/assets/tanks/grille-15.webp',
+    image: asset('/assets/tanks/grille-15.webp'),
     badge: 'ПТ',
     time: '7 мин',
   },

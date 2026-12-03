@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import './Logo.scss'
+import { asset } from '../../utils/asset.js'
 
 /**
  * Logo — логотип проекта. Принимает текст, подпись и ссылку.
@@ -12,7 +13,7 @@ export default function Logo({ text = 'TANKS BLITZ', subtitle = 'GRAVITY HANGAR'
   return (
     <Link to={href} className="logo group" aria-label={`${text} — на главную`}>
       <span className="logo__mark">
-        <img src="/assets/logo.svg" alt="" width="34" height="34" loading="eager" />
+        <img src={asset('/assets/logo.svg')} alt="" width="34" height="34" loading="eager" />
       </span>
       <span className="logo__text">
         <strong className="logo__title">

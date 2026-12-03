@@ -6,6 +6,7 @@ import Section from '../../components/Section/Section.jsx'
 import Text from '../../components/Text/Text.jsx'
 import Title from '../../components/Title/Title.jsx'
 import './NotFound.scss'
+import { asset } from '../../utils/asset.js'
 
 export default function NotFound() {
   return (
@@ -42,7 +43,7 @@ export default function NotFound() {
           <div className="relative mx-auto w-full max-w-sm">
             <div className="not-found__glow" aria-hidden="true" />
             <Image
-              src="/assets/tanks/maus.webp"
+              src={asset('/assets/tanks/maus.webp')}
               alt="Танк Maus, потерявшийся в архиве"
               className="relative z-10 w-full object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.6)]"
             />

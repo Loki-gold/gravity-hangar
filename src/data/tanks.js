@@ -1,6 +1,8 @@
 // Данные танков для проекта Gravity Hangar.
 // Источник: открытые данные Tanks Blitz (учебный проект).
 
+import { asset } from '../utils/asset.js'
+
 export const NATIONS = {
   "ussr": {
     "label": "СССР",
@@ -72,7 +74,7 @@ export const CLASSES = {
   }
 };
 
-export const TANKS = [
+const TANK_DATA = [
   {
     "slug": "is-4",
     "name": "ИС-4",
@@ -1214,6 +1216,12 @@ export const TANKS = [
     "thumb": "/assets/tanks/thumbs/bt-7.webp"
   }
 ];
+
+export const TANKS = TANK_DATA.map((tank) => ({
+  ...tank,
+  image: asset(tank.image),
+  thumb: asset(tank.thumb),
+}));
 
 export const TIER_LABELS = {
   1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V',

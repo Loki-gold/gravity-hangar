@@ -10,7 +10,10 @@ import NotFound from '../pages/NotFound/NotFound.jsx'
  * Маршруты приложения.
  * Все страницы — дочерние маршруты RootLayout через children.
  * Главная страница — index: true, страница 404 — path: '*'.
+ * basename нужен для работы в подпапке GitHub Pages.
  */
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 const router = createBrowserRouter([
   {
     path: '/',
@@ -23,6 +26,6 @@ const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
-])
+], { basename })
 
 export default router

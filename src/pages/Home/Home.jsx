@@ -9,6 +9,7 @@ import Section from '../../components/Section/Section.jsx'
 import Text from '../../components/Text/Text.jsx'
 import Title from '../../components/Title/Title.jsx'
 import { CLASSES, TANKS, TIER_LABELS } from '../../data/tanks.js'
+import { asset } from '../../utils/asset.js'
 import './Home.scss'
 
 const CLASS_CARDS = [
@@ -16,7 +17,7 @@ const CLASS_CARDS = [
     key: 'HEAVY',
     title: 'Тяжёлые танки',
     glyph: 'ТТ',
-    image: '/assets/tanks/is-7.webp',
+    image: asset('/assets/tanks/is-7.webp'),
     alt: 'Тяжёлый танк ИС-7',
     text: 'Держат направление, продавливают фланг и не боятся смотреть в лицо врагу.',
     color: '#ff8a3c',
@@ -25,7 +26,7 @@ const CLASS_CARDS = [
     key: 'MEDIUM',
     title: 'Средние танки',
     glyph: 'СТ',
-    image: '/assets/tanks/t-62a.webp',
+    image: asset('/assets/tanks/t-62a.webp'),
     alt: 'Средний танк Т-62А',
     text: 'Универсалы войны: манёвр, поддержка, фланговые удары и контроль карты.',
     color: '#5ee7ff',
@@ -34,7 +35,7 @@ const CLASS_CARDS = [
     key: 'LIGHT',
     title: 'Лёгкие танки',
     glyph: 'ЛТ',
-    image: '/assets/tanks/sheridan.webp',
+    image: asset('/assets/tanks/sheridan.webp'),
     alt: 'Лёгкий танк Sheridan',
     text: 'Разведка, скорость и дерзкие рейды в тыл. Главное — вовремя уйти.',
     color: '#7cf7b1',
@@ -43,7 +44,7 @@ const CLASS_CARDS = [
     key: 'TANK_DESTROYER',
     title: 'ПТ-САУ',
     glyph: 'ПТ',
-    image: '/assets/tanks/fv215b-183.webp',
+    image: asset('/assets/tanks/fv215b-183.webp'),
     alt: 'ПТ-САУ FV215b 183',
     text: 'Засада, огромная альфа и один шанс, который нельзя упустить.',
     color: '#b69cff',
@@ -159,7 +160,7 @@ export default function Home() {
 
             <div className="hero__reticle" aria-hidden="true" />
             <Image
-              src="/assets/tanks/is-7.webp"
+              src={asset('/assets/tanks/is-7.webp')}
               alt="Тяжёлый танк ИС-7 в гравитационном ангаре"
               className="hero__image animate-float"
               loading="eager"
